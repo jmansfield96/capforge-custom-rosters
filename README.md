@@ -26,6 +26,23 @@ https://github.com/jmansfield96/capforge-custom-rosters/blob/main/teams-files/nf
 https://github.com/jmansfield96/capforge-custom-rosters/blob/main/staff-files/example-staff.json
 ```
 
+### 2026 season after Week 10
+
+The same 2026 league brought up to date through Week 10 (games through November 16, 2026): real trades, cuts and
+signings, injured players on their teams, and **traded future draft picks** (the Jets hold three 2027 first-rounders).
+You still start at Week 1, with every team at 0-0. Use it on its own or with the teams file above. Its coaches are
+also inside the league pack (see below).
+
+**PLAYERS**
+```
+https://github.com/jmansfield96/capforge-custom-rosters/blob/main/player-files/madden-27-week-10-players.json
+```
+
+**LEAGUE PACK** (players, teams, staff and logos in one file; NEW GAME → START FROM PACK FILE)
+```
+https://github.com/jmansfield96/capforge-custom-rosters/blob/main/season-2026-week-10.cfpack.json
+```
+
 ### 2018 season (Madden 19)
 
 The real 2018 NFL season: Week 1 rosters, Madden 19 ratings, real 2018 contracts, and 2018 team names and
@@ -55,10 +72,12 @@ https://github.com/jmansfield96/capforge-custom-rosters/blob/main/staff-files/20
 |---|---|---|
 | `player-files/` | `madden-27-players.json` | **2,051 players** on all 32 clubs, with ratings, positions, ages, colleges, jersey numbers, draft info and real contracts. It also includes each club's 2026 dead money. |
 | `teams-files/` | `nfl-teams.json` | **All 32 clubs** with real city, name, stadium, conference/division and team colors. |
-| `staff-files/` | `example-staff.json` | **672 staff**: 7 chairs per club (HC, OC, DC, special teams, 2 scouts, team doctor) plus a free-agent pool. |
+| `staff-files/` | `example-staff.json` | **672 staff**: 7 chairs per club (HC, OC, DC, special teams, 2 scouts, team doctor) plus a free-agent pool. Head coaches and coordinators are the real 2026 ones. |
 | `player-files/` | `madden-2018-players.json` | **2018 season: 2,514 players**, 1,663 on Week 1 rosters. Madden 19 ratings, real 2018 contracts scaled from the $177.2M cap to CapForge's $300M, draft history, potentials set from how each player actually developed (his best Madden 20-23 rating), and faces matched to each player's real headshot. |
 | `teams-files/` | `2018-teams.json` | **2018 clubs:** Oakland Raiders, Washington Redskins, and 2018 stadiums and colors. Use it with the 2018 players file. |
-| `staff-files/` | `2018-staff.json` | The same made-up staff, set up for the 2018 team file (Raiders as `OAK`). |
+| `staff-files/` | `2018-staff.json` | The real Week 1 2018 head coaches and coordinators, set up for the 2018 team file (Raiders as `OAK`). |
+| `player-files/` | `madden-27-week-10-players.json` | **2026 after Week 10:** every club's Week-10 roster (bye-week clubs: Week 9), players on injured reserve kept on their club, practice-squad players in free agency, and 97 traded 2027-2029 draft picks. Contracts and dead money as of November 30, 2026. Players new since the start of the season get generated ratings. |
+| (repo root) | `season-2026-week-10.cfpack.json` | The Week-10 league as one pack: the players file above, the 2026 teams and logos, and the 2026 staff with Carolina's in-season change (Todd Wash, interim defensive coordinator). |
 
 You can use any of the three files on its own. Use only the ones you want.
 
@@ -66,17 +85,25 @@ You can use any of the three files on its own. Use only the ones you want.
 
 ## Known gaps (please read)
 
-- **Staff isn't done yet.** I haven't finished putting the real coaching staffs in. The staff file is complete
-  and loads fine, so every chair is filled, but many clubs still have made-up coaches in some or all of their
-  seats. I'll keep updating it.
+- **Staff:** real head coaches and coordinators as of the 2026 season (2018 file: Week 1 2018); every other staff
+  member is fictional, as are the two chairs with no real holder (2018 Texans OC, 2026 Buccaneers DC).
 - **Most player faces aren't right yet.** CapForge draws players from its own set of cartoon portraits, and
   there isn't one for every real player. Each player was given the closest match I could manage, so many of
   them won't look like the real guy. That only affects looks. Ratings and gameplay aren't touched by it.
 - **Ratings are a translation.** CapForge rates players differently from Madden, so every Madden rating was
   converted into CapForge's attributes. The overall ratings should land close to Madden's. Individual
   attributes won't always match one for one.
-- **Rosters are a snapshot.** They reflect roughly the start of the 2026 season, so later trades, cuts and
-  injuries aren't in them.
+- **Rosters are a snapshot.** The main 2026 files reflect roughly the start of the 2026 season, so later trades,
+  cuts and injuries aren't in them. For those, use the Week-10 file.
+- **The Week-10 file:**
+  - **Traded picks need the latest CapForge.** Older versions load the file, but every team gets only its own picks.
+  - **Injured players stay on their team, so teams drop healthy depth to fit.** The game has no injured-reserve list
+    for imported players and allows 53 per team, so about 10 lower-rated healthy players per team were moved to free
+    agency to make room. Those injured players start healthy, since your season starts at Week 1.
+  - **Contracts are from November 30, 2026,** two weeks after Week 10.
+  - **Players new since the start of the season have generated ratings and an approximate face.**
+  - **Conditional picks** are placed at the round and original team most likely as of Week 10.
+  - **No long snappers:** the game has no long snapper position, so they are left out.
 
 If you spot something wrong, open an issue and I'll fix it when I can.
 
